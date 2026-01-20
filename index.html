@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tibyan Systems | AI Integration & Automation</title>
+  <meta name="description" content="Tibyan Systems helps businesses deploy practical AI: document intelligence, workflow automation, and KPI/BI dashboards." />
+  <meta name="theme-color" content="#E5424B" />
+
+  <style>
+    :root{
+      --brand:#E5424B;     /* Tibyan Red */
+      --ink:#2B2B2B;       /* Dark Text */
+      --bg:#ffffff;
+      --muted:#5d6470;
+      --card:#f7f7f9;
+      --line:#ececf2;
+      --shadow: 0 18px 45px rgba(43,43,43,.10);
+      --shadow2: 0 10px 24px rgba(43,43,43,.08);
+      --radius:18px;
+      --radius2:24px;
+      --max:1160px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--ink);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:900;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow2)}
+    .btn.primary{background:var(--brand); color:#fff; border-color:transparent}
+    .btn.dark{background:var(--ink); color:#fff; border-color:transparent}
+    .btn.small{padding:10px 12px; border-radius:12px; font-size:14px}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(229,66,75,.10);
+      border:1px solid rgba(229,66,75,.20);
+      font-weight:900; font-size:13px;
+      white-space:nowrap;
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.86);
+      backdrop-filter:saturate(160%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brandWrap{display:flex; align-items:center; gap:12px; min-width:240px}
+    .navlinks{display:flex; gap:18px; align-items:center; color:var(--muted); font-weight:900; font-size:14px}
+    .navlinks a{padding:8px 10px;border-radius:12px}
+    .navlinks a:hover{background:var(--card); color:var(--ink)}
+    .navcta{display:flex; gap:10px; align-items:center}
+
+    /* Hero */
+    .hero{
+      padding:56px 0 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-200px -200px auto auto;
+      width:540px; height:540px;
+      background:radial-gradient(circle at 30% 30%, rgba(229,66,75,.22), rgba(229,66,75,0) 60%);
+      pointer-events:none;
+      transform:translate(90px,-40px);
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:26px;
+      align-items:center;
+    }
+    h1{
+      margin:0 0 14px;
+      font-size:44px;
+      line-height:1.07;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.7;
+    }
+    .badgeRow{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px}
+    .heroActions{display:flex; flex-wrap:wrap; gap:12px}
+
+    .panel{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,#fbfbfd);
+      border-radius:var(--radius2);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .panel h3{margin:0 0 10px; font-size:16px}
+    .panel p{margin:0; color:var(--muted); line-height:1.7; font-size:14px}
+    .miniGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .mini{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:14px;
+    }
+    .mini b{display:block; font-size:16px}
+    .mini span{display:block; margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.55}
+
+    /* Sections */
+    section{padding:46px 0}
+    .secHead{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px}
+    .secTitle{margin:0; font-size:28px; letter-spacing:-.3px}
+    .secDesc{margin:8px 0 0; color:var(--muted); line-height:1.7; max-width:760px}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 8px 18px rgba(43,43,43,.06);
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{transform:translateY(-2px); box-shadow:var(--shadow2)}
+    .ic{
+      width:44px; height:44px; border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(229,66,75,.12);
+      border:1px solid rgba(229,66,75,.18);
+      font-size:20px;
+      margin-bottom:12px;
+    }
+    .card h3{margin:0 0 8px; font-size:17px}
+    .card p{margin:0; color:var(--muted); line-height:1.7; font-size:14px}
+
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--card);
+      font-weight:1000;
+      font-size:13px;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .step{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius);
+      padding:18px;
+    }
+    .num{
+      width:36px; height:36px; border-radius:14px;
+      background:rgba(229,66,75,.12);
+      border:1px solid rgba(229,66,75,.18);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:1000;
+    }
+    .step h4{margin:10px 0 8px}
+    .step p{margin:0; color:var(--muted); line-height:1.7; font-size:14px}
+
+    .twoCol{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    /* Form */
+    form{display:grid; gap:12px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:14px;
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .formRow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .hint{color:var(--muted); font-size:12.5px; line-height:1.6; margin:6px 0 0}
+
+    /* Footer */
+    footer{
+      padding:20px 0 36px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footRow{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+    .logoBlock{display:flex; align-items:center; gap:10px}
+    .logoText{font-weight:1000; color:var(--ink)}
+
+    /* WhatsApp button */
+    .wa{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:56px; height:56px;
+      border-radius:20px;
+      background:var(--brand);
+      color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.18);
+      z-index:60;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .wa:hover{transform:translateY(-2px); box-shadow:var(--shadow2)}
+    .wa span{font-weight:1000; font-size:22px; transform:translateY(-1px)}
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+
+    /* Mobile */
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .cards{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .twoCol{grid-template-columns:1fr}
+      .navlinks{display:none}
+      .brandWrap{min-width:auto}
+      .formRow{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body id="top">
+
+<script>
+  // ✅ CHANGE THIS
+  // Example Jordan: 96279XXXXXXX
+  // Example Saudi: 9665XXXXXXX
+  const WHATSAPP_NUMBER = "9627XXXXXXXX";
+  const WHATSAPP_TEXT = encodeURIComponent("Hello Tibyan Systems, I’m interested in AI automation / document intelligence for my business.");
+</script>
+
+<header>
+  <div class="container">
+    <nav>
+      <!-- Logo + Name -->
+      <div class="brandWrap">
+        <!-- Inline Tibyan Logo Icon (network nodes style) -->
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Tibyan Logo" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E5424B"/>
+              <stop offset="1" stop-color="#C63541"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-dasharray="140 55"/>
+          <g fill="url(#g)">
+            <circle cx="21" cy="18" r="6"/>
+            <circle cx="19" cy="33" r="6"/>
+            <circle cx="23" cy="48" r="6"/>
+            <circle cx="42" cy="23" r="6"/>
+            <circle cx="48" cy="37" r="6"/>
+          </g>
+          <g stroke="url(#g)" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M21 18 L19 33 L23 48"/>
+            <path d="M21 18 L42 23 L48 37"/>
+          </g>
+        </svg>
+
+        <div class="logoText">Tibyan Systems</div>
+      </div>
+
+      <!-- Nav -->
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#how">How it Works</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="navcta">
+        <a class="btn small" href="#contact">Book Free Assessment</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="heroGrid">
+      <div>
+        <h1>AI & Digital Solutions for Businesses — Delivered in Weeks</h1>
+        <p class="sub">
+          Tibyan Systems helps organizations automate workflows, extract intelligence from documents,
+          and build KPI dashboards using practical AI and analytics.
+        </p>
+
+        <div class="badgeRow">
+          <span class="pill">Arabic-first</span>
+          <span class="pill">Business outcomes</span>
+          <span class="pill">Secure integration</span>
+        </div>
+
+        <div class="heroActions">
+          <a class="btn primary" href="#contact">Book Free AI Assessment</a>
+          <a class="btn dark" id="waTop" href="#">WhatsApp Us</a>
+        </div>
+
+        <p class="hint" style="margin-top:14px;">
+          We focus on real implementation (not demos) with clear ROI and reliable delivery.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>What we build</h3>
+        <p>
+          AI assistants, document intelligence, KPI automation, dashboards, and integrations across ERP/CRM/HR tools.
+        </p>
+
+        <div class="miniGrid">
+          <div class="mini">
+            <b>Document Intelligence</b>
+            <span>Contracts, RFQs, invoices, policies — search, extract, summarize & risk flags.</span>
+          </div>
+          <div class="mini">
+            <b>Workflow Automation</b>
+            <span>Approvals, reports, requests, forms — reduce manual steps and cycle time.</span>
+          </div>
+          <div class="mini">
+            <b>KPI & BI Dashboards</b>
+            <span>Power BI dashboards, automated calculations, executive reporting packs.</span>
+          </div>
+          <div class="mini">
+            <b>Managed Support</b>
+            <span>Monthly support + SLA for continuous improvement and uptime.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="secHead">
+      <div>
+        <h2 class="secTitle">Services</h2>
+        <p class="secDesc">
+          We offer practical, business-ready solutions that integrate into your daily operations quickly and safely.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ic">⚙️</div>
+        <h3>AI Enablement & Automation</h3>
+        <p>
+          Deploy GenAI assistants and automation workflows to reduce manual work, speed approvals,
+          and improve productivity across departments.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="ic">📄</div>
+        <h3>Document Intelligence</h3>
+        <p>
+          Extract clauses, entities, and risks from contracts and documents. Improve search,
+          compliance, and decision speed using AI-powered knowledge retrieval.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="ic">📊</div>
+        <h3>KPI & BI Automation</h3>
+        <p>
+          Automate KPI calculations and build executive dashboards. Connect Power BI to your systems
+          (ERP/CRM/HR/Excel) to eliminate manual reporting.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <div class="secHead">
+      <div>
+        <h2 class="secTitle">Industries</h2>
+        <p class="secDesc">
+          We specialize in industries with heavy documentation, approvals, and KPI reporting.
+        </p>
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip">Real Estate</div>
+      <div class="chip">Clinics & Healthcare Admin</div>
+      <div class="chip">Trading & Distribution</div>
+      <div class="chip">Professional Services</div>
+      <div class="chip">SMEs & Corporate Functions</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="secHead">
+      <div>
+        <h2 class="secTitle">How it Works</h2>
+        <p class="secDesc">
+          A simple delivery process designed to reduce risk and ensure fast results.
+        </p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Discover</h4>
+        <p>Quick assessment, requirements, and prioritization of AI use cases with expected ROI.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Implement</h4>
+        <p>Build and deploy solutions with secure integration, testing, and training.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Support</h4>
+        <p>Managed services with updates, tuning, monitoring, and SLA response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="secHead">
+      <div>
+        <h2 class="secTitle">Why Tibyan</h2>
+        <p class="secDesc">
+          We focus on practical adoption and results. Clear scope, fast delivery, and reliable support.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ic">✅</div>
+        <h3>Practical AI (not demos)</h3>
+        <p>We implement real workflows, not presentations. You’ll see measurable improvements.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🔒</div>
+        <h3>Secure Integration</h3>
+        <p>We integrate into your systems with role-based access, logging, and safe deployment practices.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>Standardized delivery model: clear timeline, milestone payments, and structured handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="secHead">
+      <div>
+        <h2 class="secTitle">Contact</h2>
+        <p class="secDesc">
+          Book a free AI assessment. We’ll respond within 24 hours.
+        </p>
+      </div>
+    </div>
+
+    <div class="twoCol">
+      <div class="panel">
+        <h3>Send a message</h3>
+
+        <!-- Mailto form (simple & works everywhere) -->
+        <form id="contactForm">
+          <div class="formRow">
+            <input required id="name" placeholder="Name" />
+            <input required id="company" placeholder="Company" />
+          </div>
+          <div class="formRow">
+            <input required id="email" type="email" placeholder="Email" />
+            <input required id="phone" placeholder="Phone" />
+          </div>
+          <textarea required id="message" placeholder="Message (What do you want to automate / improve?)"></textarea>
+
+          <button type="submit" class="btn primary">Send Message</button>
+          <p class="hint">This form opens your email client and sends to: <b>info@tibyansys.com</b></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Company details</h3>
+        <p>
+          <b>Tibyan Systems</b><br />
+          Address: Amman, Jordan<br />
+          Email: <a href="mailto:info@tibyansys.com"><b>info@tibyansys.com</b></a>
+        </p>
+
+        <div style="height:14px"></div>
+
+        <h3>Quick actions</h3>
+        <div class="heroActions">
+          <a class="btn dark" id="waBottom" href="#">WhatsApp Us</a>
+          <a class="btn" href="mailto:info@tibyansys.com">Email Us</a>
+        </div>
+
+        <p class="hint" style="margin-top:14px;">
+          Tip: if you want leads to go to a Google Sheet / CRM automatically, I can upgrade this code using
+          Formspree / Zapier / HubSpot.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footRow">
+      <div class="logoBlock">
+        <!-- Arabic brand hint -->
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="#E5424B" stroke-width="5" stroke-linecap="round" stroke-dasharray="140 55"/>
+          <circle cx="21" cy="18" r="6" fill="#E5424B"/>
+          <circle cx="19" cy="33" r="6" fill="#E5424B"/>
+          <circle cx="23" cy="48" r="6" fill="#E5424B"/>
+          <circle cx="42" cy="23" r="6" fill="#E5424B"/>
+          <circle cx="48" cy="37" r="6" fill="#E5424B"/>
+        </svg>
+        <div>
+          <div style="font-weight:1000;color:var(--ink)">Tibyan Systems</div>
+          <div>© <span id="yr"></span> • Amman, Jordan</div>
+        </div>
+      </div>
+
+      <div>
+        <a href="mailto:info@tibyansys.com"><b>info@tibyansys.com</b></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa" id="waFloat" href="#" aria-label="WhatsApp">
+  <span>✆</span>
+  <span class="sr">WhatsApp</span>
+</a>
+
+<script>
+  // Year
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // WhatsApp links
+  function buildWA(){
+    const base = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + WHATSAPP_TEXT;
+    document.getElementById("waTop").href = base;
+    document.getElementById("waBottom").href = base;
+    document.getElementById("waFloat").href = base;
+  }
+  buildWA();
+
+  // Contact form -> mailto (simple)
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const company = document.getElementById("company").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const subject = encodeURIComponent(`Tibyan Inquiry - ${company}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`
+    );
+
+    window.location.href = `mailto:info@tibyansys.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
